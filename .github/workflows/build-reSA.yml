@@ -1,0 +1,34 @@
+name: Build reSA Wii bootstrap
+
+on:
+  push:
+    branches: [reSA]
+    paths:
+      - "reSA/**"
+      - ".github/workflows/build-reSA.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:latest
+    steps:
+      - name: Install Wii libraries
+        run: |
+          pacman -Sy --noconfirm wii-dev
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build boot.dol
+        run: make -C reSA
+      - name: Verify output
+        run: |
+          test -s reSA/boot.dol
+          file reSA/boot.dol || true
+          ls -lh reSA/boot.dol
+      - name: Upload boot.dol
+        uses: actions/upload-artifact@v4
+        with:
+          name: reSA-boot-dol
+          path: reSA/boot.dol
+          if-no-files-found: error
