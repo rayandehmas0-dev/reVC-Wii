@@ -14,9 +14,10 @@ jobs:
     container:
       image: devkitpro/devkitppc:latest
     steps:
-      - name: Install Wii libraries
+      - name: Check devkitPro Wii toolchain
         run: |
-          pacman -Sy --noconfirm wii-dev
+          test -n "$DEVKITPPC"
+          test -f "$DEVKITPPC/wii_rules"
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build boot.dol
