@@ -22,3 +22,5 @@ The intended output is `boot.dol`.
 The current source only initializes the Wii video system and polls controllers.
 No game engine, GTA data support, or playable content is implemented.
 A successful compile has not yet been verified in CI or on Dolphin/hardware.
+
+Build automation is configured on the `reSA` branch; this commit requests a fresh CI build.
